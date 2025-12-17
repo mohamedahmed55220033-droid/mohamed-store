@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Store | Modern Shopping</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=Cairo:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #000000;
+            --accent: #ff4757;
+            --gray-light: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            background-color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            direction: rtl;
+            color: var(--primary);
+        }
+
+        /* نافبار شفاف واحترافي */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        #cart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* شبكة المنتجات */
+        .products-container {
+            padding: 60px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        /* كارت المنتج الاحترافي */
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.4s;
+            border: 1px solid #f0f0f0;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            background: #f1f1f1;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .category {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info h3 {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #333;
+        }
+
+        /* السلة المودرن (Slide-in) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+        }
+
+        modal-content {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            float: left;
+            /* تظهر من الجنب مثل المواقع العالمية */
+            padding: 40px;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .close-btn {
+            font-size: 30px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .cart-items-list {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-footer {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            width: 100%;
+            padding: 18px;
+            border-radius: 14px;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MOHAMED Store.</div>
+        <button id="cart-btn" onclick="openCart()">
+            🛒 <span id="cart-count">0</span> منتجات
+        </button>
+    </nav>
+
+    <div class="products-container">
+        <h2 class="section-title">وصل حديثاً ✨</h2>
+        <div class="grid">
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800">
+                </div>
+                <div class="info">
+                    <span class="category">ملابس رجالي</span>
+                    <h3>جاكيت بريميوم</h3>
+                    <div class="price">600 ج.م</div>
+                    <button class="add-btn" onclick="addToCart('جاكيت بريميوم', 600)">أضف للسلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800">
+                </div>
+                <div class="info">
+                    <span class="category">تيشيرتات</span>
+                    <h3>تيشيرت قطن عصري</h3>
+                    <div class="price">250 ج.م</div>
+                    <button class="add-btn" onclick="addToCart('تيشيرت عصري', 250)">أضف للسلة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCart()">&times;</span>
+            <h2>حقيبة التسوق 🛍️</h2>
+            <div id="cart-items-list" class="cart-items-list">
+                <p style="color: #999;">لا توجد منتجات بعد..</p>
+            </div>
+            <div class="cart-footer">
+                <div
+                    style="display:flex; justify-content:space-between; font-size: 22px; font-weight: bold; margin-bottom: 20px;">
+                    <span>الإجمالي:</span>
+                    <span id="total-amount">0</span> ج.م
+                </div>
+                <button class="whatsapp-btn" onclick="sendWhatsApp()">
+                    تأكيد الطلب عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            total += price;
+            updateUI();
+
+            // إضافة اهتزاز بسيط للزرار للتأكيد
+            event.target.innerText = "✅ تمت الإضافة";
+            setTimeout(() => { event.target.innerText = "أضف للسلة"; }, 1000);
+        }
+
+        function updateUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const list = document.getElementById('cart-items-list');
+            list.innerHTML = "";
+
+            cart.forEach((item, index) => {
+                list.innerHTML += `
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:15px; background:#f9f9f9; padding:10px; border-radius:12px;">
+                    <div>
+                        <div style="font-weight:bold;">${item.name}</div>
+                        <div style="color:var(--accent);">${item.price} ج.م</div>
+                    </div>
+                    <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer;">حذف</button>
+                </div>`;
+            });
+            document.getElementById('total-amount').innerText = total;
+        }
+
+        function removeFromCart(index) {
+            total -= cart[index].price;
+            cart.splice(index, 1);
+            updateUI();
+        }
+
+        function openCart() { document.getElementById('cart-modal').style.display = 'block'; }
+        function closeCart() { document.getElementById('cart-modal').style.display = 'none'; }
+
+        function sendWhatsApp() {
+            if (cart.length === 0) return alert("السلة فارغة!");
+            let msg = "طلب جديد من المتجر 🛒\n\n";
+            cart.forEach(i => msg += `• ${i.name} - ${i.price} ج.م\n`);
+            msg += `\nإجمالي المبلغ: ${total} ج.م`;
+
+            const url = "https://wa.me/201284278566?text=" + encodeURIComponent(msg);
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+
+</html>
